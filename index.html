@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HFI Financial Calculators</title>
+<meta name="description" content="Explore HFI financial calculators for SIP growth, SIP delay, step-up SIP, education, marriage, retirement, lumpsum, income tax and Human Life Value planning.">
+<meta name="theme-color" content="#1c3d73">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -94,7 +96,7 @@ footer span{color:var(--orange)}
 }
 
 .utility-bar{background:var(--orange);color:#171717;font-size:11px}
-.utility-inner{width:min(1150px,93%);margin:auto;display:flex;justify-content:space-between;gap:14px;padding:7px 0}
+.utility-inner{width:min(1150px,93%);margin:auto;display:flex;justify-content:space-between;gap:14px;padding:7px 0}.utility-links{display:flex;gap:24px}.utility-links a{color:inherit;text-decoration:none;white-space:nowrap}.utility-links a:hover{text-decoration:underline}
 header{background:#fff;color:var(--navy);padding:14px max(3.5%,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;gap:25px;border-bottom:1px solid #e7e9ed}
 .brand-link{text-decoration:none;color:inherit}
 .hfi-logo{height:52px;width:52px;object-fit:contain;vertical-align:middle;margin-right:9px}.brand{font-size:21px;font-weight:800;color:#111;line-height:1.1}
@@ -156,12 +158,15 @@ header{background:#fff;color:var(--navy);padding:14px max(3.5%,calc((100% - 1150
 .seo-guide-section h4{font-size:13px;line-height:1.5;margin:0 0 5px;color:var(--navy,#1c3d73)}
 .seo-guide-section p{font-size:12px;line-height:1.75;margin:0;color:var(--text,#334155)}
 
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 
 <body>
 <div class="utility-bar">
-  <div class="utility-inner"><span>An ISO 9001:2015 Company | TCCPL BY JAS-ANZ OF AUSTRALIA.</span><span>HFI Welfare Foundation　 Blog　 Book</span></div>
+  <div class="utility-inner"><span>An ISO 9001:2015 Company | TCCPL BY JAS-ANZ OF AUSTRALIA.</span><span class="utility-links"><a href="https://humfauji.in/hfi-welfare-foundation/">HFI Welfare Foundation</a><a href="https://humfauji.in/blog/">Blog</a><a href="https://humfauji.in/book-by-col-sanjeev-govila/">Book</a></span></div>
 </div>
 <header>
   <a class="brand-link" href="https://humfauji.in/" aria-label="Hum Fauji Initiatives home">
@@ -172,7 +177,7 @@ header{background:#fff;color:var(--navy);padding:14px max(3.5%,calc((100% - 1150
   <nav class="site-nav" aria-label="Main navigation">
     <a href="https://humfauji.in/">Home</a><a href="https://humfauji.in/">About Us</a>
     <a href="https://humfauji.in/">Services</a><a href="https://humfauji.in/">Products</a>
-    <a href="https://humfauji.in/">Case Studies</a><a href="https://humfauji.in/">Contact</a>
+    <a href="https://humfauji.in/wealth-management-for-armed-forces-officers-case-studies/">Case Studies</a><a href="https://humfauji.in/contact-us/">Contact</a>
     <a class="login-link" href="https://humfauji.in/">Client Login</a>
   </nav>
 </header>
@@ -200,7 +205,7 @@ header{background:#fff;color:var(--navy);padding:14px max(3.5%,calc((100% - 1150
       <h2 id="panelTitle">Calculator</h2>
       <button class="close-btn" onclick="closeCalculator()">✕ Close</button>
     </div>
-    <div id="calculatorContent"></div>
+    <div id="calculatorContent" aria-live="polite"></div>
     <p class="disclaimer">
       Disclaimer: Results are estimates based on the details entered. Actual investment returns,
       tax liability and financial outcomes may differ. This calculator is for educational purposes
@@ -215,6 +220,7 @@ header{background:#fff;color:var(--navy);padding:14px max(3.5%,calc((100% - 1150
   <span>Financial awareness. Financial confidence.</span>
 </footer>
 
+<noscript><div style="padding:16px;margin:16px;background:#fff6df;color:#142f5d">Please enable JavaScript in your browser to use the HFI Financial Calculators.</div></noscript>
 <script>
 const calculators = [
  {id:"sip",icon:"📈",name:"SIP Growth Calculator",desc:"Estimate the future value of monthly SIP investments."},
@@ -269,7 +275,7 @@ function addLineVisualisation(container, title, caption, series, years, summary=
  const legend=series.map((s,i)=>`<span><i class="visual-dot" style="background:${colors[i%colors.length]}"></i>${s.name}</span>`).join('');
  const stats=summary.length?`<div class="visual-summary">${summary.map(x=>`<div><small>${x.label}</small><b>${x.value}</b></div>`).join('')}</div>`:'';
  container.querySelector('.visual-panel')?.remove();
- container.insertAdjacentHTML('beforeend',`<section class="visual-panel interactive-visual" aria-label="${title}"><h3>${title}</h3><p class="visual-caption">${caption} The graph updates when you change an input.</p><div class="chart-scroll"><svg class="interactive-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Projected growth line chart">${grid}<line x1="${left}" y1="${top+plotH}" x2="${w-right}" y2="${top+plotH}" stroke="#cbd5e1" stroke-width="1.5"/>${paths}${xLabels}</svg></div><div class="visual-legend">${legend}</div>${stats}</section>`);
+ container.insertAdjacentHTML('beforeend',`<section class="visual-panel interactive-visual" aria-label="${title}"><h3>${title}</h3><p class="visual-caption">${caption} Based on the details entered when you calculate.</p><div class="chart-scroll"><svg class="interactive-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Projected growth line chart">${grid}<line x1="${left}" y1="${top+plotH}" x2="${w-right}" y2="${top+plotH}" stroke="#cbd5e1" stroke-width="1.5"/>${paths}${xLabels}</svg></div><div class="visual-legend">${legend}</div>${stats}</section>`);
 }
 function formatCompact(n){
  if(!Number.isFinite(n))return '₹0';
@@ -290,7 +296,7 @@ function buildProjection(id){
   const delay=Math.min(v('delay'),years);
   return {title:'Starting now vs starting later',caption:'Compare the projected value at each year for the two start dates.',years:labels,series:[
    {name:'Start today',values:labels.map(y=>futureSIP(monthly,v('rate'),y*12))},
-   {name:'Start after delay',values:labels.map(y=>y<=delay?0:futureSIP(monthly,v('rate'),(y-delay)*12)*Math.pow(1+rate/12,delay*12))}
+   {name:'Start after delay',values:labels.map(y=>y<=delay?0:futureSIP(monthly,v('rate'),(y-delay)*12))}
   ]};
  }
  if(id==='stepup'){
@@ -323,7 +329,7 @@ function addVisualisation(container, title, caption, rows, summary=[]){
  }).join('');
  const stats=summary.length?`<div class="visual-summary">${summary.map(x=>`<div><small>${x.label}</small><b>${x.value}</b></div>`).join('')}</div>`:'';
  const old=container.querySelector('.visual-panel'); if(old)old.remove();
- container.insertAdjacentHTML('beforeend',`<section class="visual-panel interactive-visual" aria-label="${title}"><h3>${title}</h3><p class="visual-caption">${caption} The graph updates when you change an input.</p><div class="chart-scroll"><svg class="interactive-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Interactive comparison chart"><line x1="${left}" y1="${top+plotH}" x2="${w-right}" y2="${top+plotH}" stroke="#cbd5e1" stroke-width="1.5"/>${bars}</svg></div><div class="visual-legend"><span><i class="visual-dot"></i> Estimated values</span><span><i class="visual-dot orange"></i> Comparison values</span></div>${stats}</section>`);
+ container.insertAdjacentHTML('beforeend',`<section class="visual-panel interactive-visual" aria-label="${title}"><h3>${title}</h3><p class="visual-caption">${caption} Based on the details entered when you calculate.</p><div class="chart-scroll"><svg class="interactive-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Interactive comparison chart"><line x1="${left}" y1="${top+plotH}" x2="${w-right}" y2="${top+plotH}" stroke="#cbd5e1" stroke-width="1.5"/>${bars}</svg></div><div class="visual-legend"><span><i class="visual-dot"></i> Estimated values</span><span><i class="visual-dot orange"></i> Comparison values</span></div>${stats}</section>`);
 }
 const calculatorSeoCopy = {
  sip:{heading:"SIP Calculator: What It Is, How It Works and How to Plan Your Investments",sections:[
@@ -433,11 +439,7 @@ function showResults(items, id){
  if(projection){
   addLineVisualisation(content,projection.title,projection.caption,projection.series,projection.years);
  }else{
-  const chartRows=visualRows.map((row,i)=>({
-   ...row,
-   label:id==='hlv'&&i===2?'Support period (years)':row.label,
-   display:id==='hlv'&&i===2?String(Math.floor(Number(String(items[i][1]).replace(/[^0-9.]/g,''))||0))+' years':row.display
-  }));
+  const chartRows=visualRows.filter((row,i)=>!(id==='hlv'&&i===2));
   addVisualisation(content,title,caption,chartRows);
  }
  // Keep results and graphs before the persistent SEO information section.
@@ -584,24 +586,44 @@ function renderCalculatorPage(id){
  window.scrollTo({top:0,behavior:"instant"});
 }
 
+function validateCalculatorInputs(container){
+ const fields=[...container.querySelectorAll('.form-grid input[type="number"]')];
+ let messages=[];
+ fields.forEach(field=>{
+  field.removeAttribute('aria-invalid');
+  const raw=field.value.trim();
+  const value=Number(raw);
+  let issue='';
+  if(raw==='') issue='Please enter a value.';
+  else if(!Number.isFinite(value)) issue='Please enter a valid number.';
+  else if(value<0) issue='Negative values are not allowed.';
+  else if(value>1000000000000) issue='Please enter a smaller value.';
+  else if(/^(years|work|retire)$/.test(field.id)&&value<=0) issue='Please enter at least 1 year.';
+  else if(/^(rate|inflation|step|otherSTCGRate)$/.test(field.id)&&value>100) issue='Please enter a percentage between 0 and 100.';
+  if(issue){field.setAttribute('aria-invalid','true');messages.push(issue);}
+ });
+ const years=container.querySelector('#years');
+ const delay=container.querySelector('#delay');
+ if(years&&delay&&years.value!==''&&delay.value!==''&&Number(delay.value)>Number(years.value)){
+  delay.setAttribute('aria-invalid','true');messages.push('The delay cannot be longer than the total investment horizon.');
+ }
+ let validation=container.querySelector('.calc-validation');
+ if(messages.length){
+  if(!validation){validation=document.createElement('p');validation.className='calc-validation';validation.setAttribute('role','alert');
+   const button=container.querySelector('.calculate-btn');
+   button.insertAdjacentElement('afterend',validation);
+  }
+  validation.textContent=[...new Set(messages)].join(' ');
+  return false;
+ }
+ validation?.remove();
+ return true;
+}
+
 function calculateStandard(id){
  const content=document.getElementById('calculatorContent');
  const fields=[...content.querySelectorAll('.form-grid input[type="number"]')];
- let validation=content.querySelector('.calc-validation');
- if(fields.some(field=>field.value.trim()==='')){
-  if(!validation){
-   validation=document.createElement('p');
-   validation.className='calc-validation';
-   validation.setAttribute('role','alert');
-   const button=content.querySelector('.calculate-btn');
-   button.insertAdjacentElement('afterend',validation);
-  }
-  validation.textContent='Please enter all the details above, then click Calculate Now to view your result and graph.';
-  fields.filter(field=>field.value.trim()==='').forEach(field=>field.setAttribute('aria-invalid','true'));
-  return;
- }
- fields.forEach(field=>field.removeAttribute('aria-invalid'));
- validation?.remove();
+ if(!validateCalculatorInputs(content)) return;
  let result=[];
  if(id==="sip"){
   const p=val("monthly"),r=val("rate"),y=val("years"),fv=futureSIP(p,r,y*12);
@@ -705,7 +727,7 @@ function renderTaxCalculator(){
  </div>
 
  <button class="calculate-btn" onclick="calculateTax()">Calculate Tax & Advance Tax →</button>
- <div id="taxResults"></div>`;
+ <div id="taxResults" aria-live="polite"></div>`;
 }
 
 function slabTax(income,slabs){
@@ -725,6 +747,8 @@ function progressiveTax(income,slabs){
  return Math.max(0,tax);
 }
 function calculateTax(){
+ const taxContent=document.getElementById("calculatorContent");
+ if(!validateCalculatorInputs(taxContent)) return;
  const gross=val("salary")+val("pension")+val("bonus")+val("interest")+val("depositInterest");
  const ltcg=val("ltcg"),stcg=val("stcg"),otherSTCG=val("otherSTCG");
  const otherRate=val("otherSTCGRate")/100;
