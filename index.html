@@ -300,16 +300,9 @@ function buildProjection(id){
   ]};
  }
  if(id==='stepup'){
-  const step=v('step')/100;
-  const vals=labels.map(y=>{
-   let corpus=0;
-   for(let yr=0;yr<y;yr++){
-    const annualSip=monthly*Math.pow(1+step,yr);
-    corpus+=futureSIP(annualSip,v('rate'),12)*Math.pow(1+rate,y-yr-1);
-   }
-   return corpus;
-  });
-  return {title:'Step-Up SIP corpus growth',caption:'Projected corpus as the monthly SIP increases once each year.',years:labels,series:[{name:'Projected corpus',values:vals}]};
+  const step=v('step');
+  const vals=labels.map(y=>futureStepUpSIP(monthly,v('rate'),y,step));
+  return {title:'Step-Up SIP corpus growth',caption:'Projected corpus as the monthly SIP increases at the beginning of each investment year.',years:labels,series:[{name:'Projected corpus',values:vals}]};
  }
  if(id==='lumpsum'){
   return {title:'Lumpsum investment growth',caption:'Illustrative annual compounding of the one-time investment.',years:labels,series:[{name:'Investment value',values:labels.map(y=>monthly*Math.pow(1+rate,y))}]};
@@ -335,7 +328,7 @@ const calculatorSeoCopy = {
  sip:{heading:"SIP Calculator: What It Is, How It Works and How to Plan Your Investments",sections:[
  ["What is a SIP calculator?","A Systematic Investment Plan (SIP) calculator is an online financial planning tool that estimates how regular monthly mutual fund investments may grow over a selected period. Enter your monthly investment, expected annual return and investment duration to view an estimated future value, the amount invested and the potential wealth gain. Since each monthly instalment is invested for a different length of time, the calculator provides a quick projection without requiring you to calculate every instalment manually."],
  ["How can this SIP calculator help you?","Use the SIP return calculator to explore how your monthly contribution, investment period and assumed return affect your projected corpus. It can help you set a regular investment target, compare different SIP amounts and understand the role of compounding when planning long-term financial goals. The estimate is a planning aid and does not predict or guarantee mutual fund performance."],
- ["How does the SIP calculator work?","This calculator applies a monthly compounding estimate. It converts the annual return entered into a monthly rate by dividing it by 12, then estimates the accumulated value of the monthly instalments. In this calculator the formula is: FV = P × [((1 + r)^n − 1) / r] × (1 + r). Here, FV is estimated future value, P is the monthly SIP, r is the monthly rate used by the calculator, and n is the number of monthly instalments. The final (1 + r) factor represents an instalment invested at the beginning of each month."],
+ ["How does the SIP calculator work?","This calculator applies a monthly compounding estimate. It treats the entered annual return as a nominal annual rate, divides it by 12 to obtain the monthly rate, and estimates the accumulated value of the monthly instalments. In this calculator the formula is: FV = P × [((1 + r)^n − 1) / r] × (1 + r). Here, FV is estimated future value, P is the monthly SIP, r is the monthly rate used by the calculator, and n is the number of monthly instalments. The final (1 + r) factor represents an instalment invested at the beginning of each month."],
  ["How to use the SIP calculator","Enter the monthly SIP amount in rupees, the expected annual return as a percentage and the investment period in years. Select Calculate Now to see the estimated future value, total invested and estimated wealth gain. Change one input at a time and calculate again to compare scenarios."],
  ["Illustrative SIP example","For example, a monthly SIP of ₹5,000 for 10 years means total contributions of ₹6,00,000. If you enter an assumed annual return of 12%, the calculator estimates the future value using its monthly-rate assumption. The actual value will depend on market performance and may be higher or lower."],
  ["Benefits and important limitations","A SIP calculator offers quick estimates, makes it easier to compare investment periods and helps visualise the effect of regular contributions. The projection assumes a steady rate for calculation purposes. Mutual fund returns are market-linked and fluctuate; taxes, exit loads and expense ratios are not included."]
@@ -351,7 +344,7 @@ const calculatorSeoCopy = {
  stepup:{heading:"Step-Up SIP Calculator: Plan Increasing Monthly Mutual Fund Investments",sections:[
  ["What is a Step-Up SIP calculator?","A Step-Up SIP calculator estimates how a monthly SIP may grow when you increase the contribution by a chosen percentage every year. It is useful when you expect your income or savings capacity to rise over time and want to explore increasing your investments gradually."],
  ["How can this calculator help you?","Compare a fixed starting SIP with a plan that increases contributions annually. The calculator helps you estimate the future corpus, total contributions and potential wealth gain under the selected annual step-up and return assumptions."],
- ["How does the Step-Up SIP calculation work?","The calculator increases the starting monthly SIP by the selected step-up percentage at the beginning of each subsequent year. It estimates the value of each year's 12 monthly contributions and compounds that year's accumulated value for the remaining years. The annual contributions are then added to estimate the final corpus."],
+ ["How does the Step-Up SIP calculation work?","The calculator increases the monthly SIP at the beginning of each investment year. It compounds every monthly contribution separately using the nominal annual return divided by 12, assuming each contribution is invested at the beginning of the month, and adds the future values to estimate the final corpus."],
  ["How to use the Step-Up SIP calculator","Enter your initial monthly SIP, expected annual return, investment period and annual SIP increase percentage. Click Calculate Now to view the estimated future value, total amount invested and estimated wealth gain. Try different step-up percentages to compare plans."],
  ["Illustrative Step-Up SIP example","For example, you could start with ₹5,000 per month, assume a 12% annual return, invest for 15 years and increase the SIP by 10% each year. The calculator projects how the growing annual contributions may build a larger corpus than keeping the monthly SIP unchanged, subject to the same return assumption."],
  ["Benefits and limitations","A step-up SIP can help align investments with increasing earning capacity and may increase the amount invested over time. The estimate assumes the annual increase happens once each year and uses a steady assumed return. Actual returns and your ability to increase contributions may vary."]
@@ -375,7 +368,7 @@ const calculatorSeoCopy = {
  retirement:{heading:"Retirement Calculator: Estimate Your Retirement Corpus and SIP",sections:[
  ["What is a retirement calculator?","A retirement calculator is a financial planning tool that estimates the monthly expenses you may have after retirement, the corpus that may be required to fund those expenses and an indicative monthly SIP to work towards that corpus before retirement."],
  ["How can this retirement calculator help you?","Use the calculator to explore how inflation, the number of years until retirement, the length of retirement and assumed investment returns affect your retirement target. It can help you begin estimating a retirement savings requirement and compare different planning assumptions."],
- ["How does the retirement calculation work?","The calculator first inflates your current monthly expenses until the retirement date. It then estimates a retirement corpus using the projected monthly expense, selected retirement duration and expected return during retirement. Finally, it estimates the monthly SIP required to build that corpus over the years remaining before retirement, using the pre-retirement return assumption."],
+ ["How does the retirement calculation work?","The calculator first inflates your current monthly expenses until the retirement date. It then projects monthly retirement withdrawals, increasing them over time with an effective monthly inflation rate, and discounts them using the nominal annual retirement return divided by 12. The resulting present value is the estimated corpus required at retirement. Finally, it estimates the monthly SIP required to build that corpus before retirement, using the nominal annual pre-retirement return divided by 12 and beginning-of-month contributions."],
  ["How to use the retirement calculator","Enter your current monthly expenses, annual inflation rate, years until retirement, expected years in retirement, expected annual return during retirement and expected annual return before retirement. Click Calculate Now to view the estimated monthly expense at retirement, retirement corpus and required monthly SIP."],
  ["Illustrative retirement example","For instance, enter current monthly expenses of ₹50,000, 6% inflation, 20 years until retirement and a planned 25-year retirement period. Add your assumed pre- and post-retirement returns to estimate the corpus and monthly SIP. Change the assumptions to see how the target responds."],
  ["Benefits and limitations","A retirement calculator can provide a starting point for long-term planning and highlight the importance of inflation and retirement duration. This simplified estimate does not separately account for existing investments, pension or annuity income, healthcare shocks, taxes, changing spending patterns or sequence-of-returns risk. Review the plan with a qualified financial adviser."]
@@ -451,11 +444,28 @@ function showResults(items, id){
  }
 }
 
+// SIP return convention: nominal annual rate divided by 12.
+// Contributions are assumed to be invested at the beginning of each month.
 function futureSIP(p,r,n){
  const m=r/1200;
  if(n<=0)return 0;
  if(m===0)return p*n;
  return p*((Math.pow(1+m,n)-1)/m)*(1+m);
+}
+
+// Step-up SIP: contribution rises at the beginning of each 12-month cycle.
+// Each monthly instalment is compounded separately using the same nominal
+// annual return / 12 convention as the regular SIP calculator.
+function futureStepUpSIP(monthly,r,years,stepUpPercent){
+ const months=Math.max(0,Math.floor(years*12));
+ const m=r/1200;
+ const step=stepUpPercent/100;
+ let corpus=0;
+ for(let month=0;month<months;month++){
+  const contribution=monthly*Math.pow(1+step,Math.floor(month/12));
+  corpus+=contribution*Math.pow(1+m,months-month);
+ }
+ return corpus;
 }
 function requiredSIP(target,r,n){
  const m=r/1200;
@@ -519,7 +529,7 @@ const calculatorGuides = {
  },
  retirement:{
   intro:"Retirement planning involves estimating future living expenses and building a corpus that can support those expenses during retirement.",
-  how:"The calculator inflates current monthly expenses until retirement, estimates a retirement corpus using the selected post-retirement return and retirement duration, then estimates a pre-retirement monthly SIP.",
+  how:"The calculator inflates current monthly expenses until retirement, projects monthly withdrawals that rise with inflation during retirement, discounts those withdrawals to the retirement date, then estimates the pre-retirement SIP using a nominal annual return divided by 12.",
   inputs:"Current monthly expenses, inflation, years until retirement, years in retirement, expected return during retirement and expected return before retirement.",
   assumptions:"This is a simplified estimate. It does not separately model pension income, existing investments, annuity income, healthcare shocks, taxes, sequence-of-returns risk or changes in spending."
  },
@@ -574,6 +584,7 @@ function renderCalculatorPage(id){
  }else{
    content.innerHTML=info+`<div class="tax-section"><h3>Enter Your Details</h3>
     <div class="form-grid">${standardFields[id].map(f=>input(f[0],f[1],f[2])).join("")}</div>
+    ${["sip","delay","stepup","education","marriage","retirement"].includes(id)?`<div class="tax-note">Return assumption: nominal annual rate divided by 12 for monthly accumulation. SIP instalments are assumed at the beginning of each month. Actual investment returns are not guaranteed.</div>`:""}
     <button class="calculate-btn" onclick="calculateStandard('${id}')">Calculate Now →</button></div>${renderSeoGuide(id)}`;
  }
  if(id==="tax"){
@@ -598,8 +609,10 @@ function validateCalculatorInputs(container){
   else if(!Number.isFinite(value)) issue='Please enter a valid number.';
   else if(value<0) issue='Negative values are not allowed.';
   else if(value>1000000000000) issue='Please enter a smaller value.';
-  else if(/^(years|work|retire)$/.test(field.id)&&value<=0) issue='Please enter at least 1 year.';
-  else if(/^(rate|inflation|step|otherSTCGRate)$/.test(field.id)&&value>100) issue='Please enter a percentage between 0 and 100.';
+  else if(/^(years|work|retire)$/.test(field.id)&&(!Number.isInteger(value)||value<=0)) issue='Please enter a whole number of at least 1 year.';
+  else if(field.id==='delay'&&!Number.isInteger(value)) issue='Please enter the delay as a whole number of years.';
+  else if(/^(years|work|retire|delay)$/.test(field.id)&&value>100) issue='The planning period cannot exceed 100 years.';
+  else if(/^(rate|saving|inflation|step|otherSTCGRate)$/.test(field.id)&&value>100) issue='Please enter a percentage between 0 and 100.';
   if(issue){field.setAttribute('aria-invalid','true');messages.push(issue);}
  });
  const years=container.querySelector('#years');
@@ -635,13 +648,10 @@ function calculateStandard(id){
   result=[["Value if started today",inr(now)],["Value after delaying",inr(later)],["Estimated difference",inr(now-later)]];
  }
  if(id==="stepup"){
-  const p=val("monthly"),r=val("rate"),y=Math.floor(val("years")),s=val("step")/100;
-  let fv=0,invested=0;
-  for(let i=0;i<y;i++){
-   const sip=p*Math.pow(1+s,i);
-   fv+=futureSIP(sip,r,12)*Math.pow(1+r/100,y-i-1);
-   invested+=sip*12;
-  }
+  const p=val("monthly"),r=val("rate"),y=Math.floor(val("years")),s=val("step");
+  const fv=futureStepUpSIP(p,r,y,s);
+  let invested=0;
+  for(let i=0;i<y;i++) invested+=p*Math.pow(1+s/100,i)*12;
   result=[["Estimated future value",inr(fv)],["Total invested",inr(invested)],["Estimated wealth gain",inr(fv-invested)]];
  }
  if(id==="education"||id==="marriage"){
@@ -649,10 +659,23 @@ function calculateStandard(id){
   result=[["Estimated future goal cost",inr(target)],["Required monthly SIP",inr(requiredSIP(target,val("rate"),val("years")*12))]];
  }
  if(id==="retirement"){
-  const expense=val("monthly")*Math.pow(1+val("inflation")/100,val("work"));
-  const years=Math.floor(val("retire")),r=val("rate")/1200;
-  const corpus=r===0?expense*12*years:expense*12*(1-Math.pow(1+r,-years*12))/r;
-  result=[["Monthly expense at retirement",inr(expense)],["Estimated retirement corpus",inr(corpus)],["Required monthly SIP",inr(requiredSIP(corpus,val("saving"),val("work")*12))]];
+  const monthlyToday=val("monthly");
+  const inflation=val("inflation")/100;
+  const workYears=Math.floor(val("work"));
+  const retirementYears=Math.floor(val("retire"));
+  const retirementReturn=val("rate")/1200;
+  const savingReturn=val("saving");
+  const expense=monthlyToday*Math.pow(1+inflation,workYears);
+  const months=retirementYears*12;
+  // Inflation is an effective annual assumption converted to an equivalent
+  // monthly rate; investment return remains nominal annual / 12.
+  const monthlyInflation=Math.pow(1+inflation,1/12)-1;
+  const q=(1+monthlyInflation)/(1+retirementReturn);
+  let corpus;
+  if(months<=0) corpus=0;
+  else if(Math.abs(q-1)<1e-12) corpus=expense*months;
+  else corpus=expense*(1-Math.pow(q,months))/(1-q);
+  result=[["Monthly expense at retirement",inr(expense)],["Estimated retirement corpus",inr(corpus)],["Required monthly SIP",inr(requiredSIP(corpus,savingReturn,workYears*12))]];
  }
  if(id==="lumpsum"){
   const p=val("monthly"),fv=p*Math.pow(1+val("rate")/100,val("years"));
@@ -676,6 +699,7 @@ function renderTaxCalculator(){
  <b>Tax Year 2026–27 – Indicative estimate</b><br>
  Enter your estimated annual income, deductions, capital gains and TDS details.
  The calculator compares the existing and new tax regimes and estimates advance-tax instalments.
+ <br><b>Model status:</b> This tax estimate is provisional. It has not yet been fully reconciled to every capital-gains category and advance-tax formula in the supplied Excel workbook. Verify the final tax treatment with a qualified tax professional.
  </div>
 
  <div class="tax-section">
